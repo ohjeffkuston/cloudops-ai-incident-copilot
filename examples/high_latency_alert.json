@@ -1,0 +1,10 @@
+{
+  "service": "checkout-api",
+  "environment": "production",
+  "metric": "p95_latency_ms",
+  "observed_value": 2600,
+  "threshold": 1000,
+  "source": "cloudwatch",
+  "received_at": "2026-07-16T14:00:00Z"
+}
+

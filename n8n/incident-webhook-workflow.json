@@ -1,0 +1,26 @@
+{
+  "name": "CloudOps Incident Webhook Starter",
+  "nodes": [
+    {
+      "parameters": {"path": "cloudops-incident", "httpMethod": "POST", "responseMode": "lastNode"},
+      "id": "webhook",
+      "name": "Incident webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {"jsCode": "const alert = $json.body; return [{ json: { service: alert.service, metric: alert.metric, environment: alert.environment, observed_value: alert.observed_value, threshold: alert.threshold, source: alert.source || 'n8n' } }];"},
+      "id": "normalize",
+      "name": "Normalize alert contract",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {"Incident webhook": {"main": [[{"node": "Normalize alert contract", "type": "main", "index": 0}]]}},
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "versionId": "portfolio-starter"
+}
+
