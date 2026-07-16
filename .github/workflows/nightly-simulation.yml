@@ -1,0 +1,26 @@
+name: Nightly incident simulation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * 1-5"
+
+permissions:
+  contents: read
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate incident brief
+        run: PYTHONPATH=src python -m cloudops_copilot.cli examples/high_latency_alert.json --output incident.md
+      - name: Upload incident brief
+        uses: actions/upload-artifact@v4
+        with:
+          name: incident-simulation
+          path: incident.md
+
