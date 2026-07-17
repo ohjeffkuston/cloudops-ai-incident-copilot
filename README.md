@@ -28,6 +28,8 @@ CloudOps Copilot CLI / Lambda adapter
           +--> GitHub Issue / Slack notification (optional)
 ```
 
+![Minimal architecture diagram for the CloudOps AI Incident Copilot](docs/architecture.png)
+
 ## Quick start
 
 Requires Python 3.11+.
@@ -62,4 +64,3 @@ GitHub Actions schedules are convenient for demos and monitoring simulations; us
 - Built an explainable incident-triage workflow using Python, JSON contracts, runbooks, n8n, Terraform, and GitHub Actions.
 - Separated deterministic operations logic from optional generative-AI summarization to keep outputs testable and reviewable.
 - Automated scheduled reliability simulations and retained incident artifacts for review.
-
