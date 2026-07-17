@@ -1,4 +1,7 @@
-# LinkedIn post — Style 1
+<!-- Publishing instruction: attach ../docs/architecture.png as the LinkedIn image. This comment is not post copy. -->
+![CloudOps Incident Copilot architecture](../docs/architecture.png)
+
+---
 
 Every minute an alert waits for triage, an incident becomes harder to explain, contain, and learn from.
 
